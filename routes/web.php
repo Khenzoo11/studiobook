@@ -1,41 +1,34 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\User\DashboardController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/booking');
 });
 
-Route::get('/dashboard', function (\Illuminate\Http\Request $request) {
-    $user = $request->user();
+Route::get('/booking', [BookingController::class, 'index']);
+Route::post('/booking', [BookingController::class, 'store']);
+Route::get('/booking/{booking}/edit', [BookingController::class, 'edit'])
+    ->middleware('auth')
+    ->name('booking.edit');
 
-    if ($user->role === 'admin') {
-        return redirect()->route('admin.dashboard');
-    }
+Route::put('/booking/{booking}', [BookingController::class, 'update'])
+    ->middleware('auth')
+    ->name('booking.update');
 
-    return redirect()->route('user.dashboard');
-})->middleware('auth')->name('dashboard');
+Route::patch('/booking/{booking}/cancel', [BookingController::class, 'cancel'])
+    ->middleware('auth')
+    ->name('booking.cancel');
 
-// Route khusus Admin
-Route::middleware(['auth', 'role:admin'])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
-        Route::view('/dashboard', 'admin.dashboard')
-            ->name('dashboard');
-    });
 
-// Route khusus User
-Route::middleware(['auth', 'role:user'])
-    ->prefix('user')
-    ->name('user.')
-    ->group(function () {
-        Route::view('/dashboard', 'user.dashboard')
-            ->name('dashboard');
-    });
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
-// Route Profil Breeze
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
