@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\BookingManagementController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -24,6 +25,14 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::view('/dashboard', 'admin.dashboard')
             ->name('dashboard');
+
+        Route::get('/bookings', [BookingManagementController::class, 'index'])->name('bookings.index');
+        Route::get('/bookings/{booking}', [BookingManagementController::class, 'show'])->name('bookings.show');
+        Route::patch('/bookings/{booking}/verify-payment', [BookingManagementController::class, 'verifyPayment'])->name('bookings.verify-payment');
+        Route::patch('/bookings/{booking}/reject-payment', [BookingManagementController::class, 'rejectPayment'])->name('bookings.reject-payment');
+        Route::patch('/bookings/{booking}/approve', [BookingManagementController::class, 'approve'])->name('bookings.approve');
+        Route::patch('/bookings/{booking}/reject', [BookingManagementController::class, 'reject'])->name('bookings.reject');
+        Route::patch('/bookings/{booking}/complete', [BookingManagementController::class, 'complete'])->name('bookings.complete');
     });
 
 // Route khusus User
