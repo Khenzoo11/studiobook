@@ -19,6 +19,7 @@ class Booking extends Model
         'duration_hours',
         'total_cost',
         'dp_proof',
+        'payment_status',
         'status',
         'notes',
         'rejection_reason',
