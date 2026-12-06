@@ -9,7 +9,6 @@ Sistem Informasi Pemesanan Studio Musik Berbasis Web. Dibangun dengan Laravel 12
 - Melihat katalog studio dan mengajukan booking
 - Mengedit atau membatalkan booking selama masih Pending
 - Upload bukti DP
-- Melihat riwayat booking pribadi
 
 **Admin**
 
@@ -30,6 +29,8 @@ User booking (pending)
 
 Status booking: `pending`, `approved`, `rejected`, `completed`, `cancelled`
 Status pembayaran: `belum_bayar`, `menunggu_verifikasi`, `terverifikasi`, `ditolak`
+
+Alamat upload bukti DP: `/user/bookings/{id}/payment` (ganti `{id}` dengan id booking).
 
 Aturan: booking hanya bisa disetujui jika masih `pending` dan DP sudah `terverifikasi`. Semua perubahan status memakai `DB::transaction()`, dan user hanya bisa mengakses booking miliknya (ownership check).
 
