@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\BookingManagementController;
+use App\Http\Controllers\User\PaymentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -42,6 +43,9 @@ Route::middleware(['auth', 'role:user'])
     ->group(function () {
         Route::view('/dashboard', 'user.dashboard')
             ->name('dashboard');
+
+        Route::get('/bookings/{booking}/payment', [PaymentController::class, 'create'])->name('payments.create');
+        Route::post('/bookings/{booking}/payment', [PaymentController::class, 'store'])->name('payments.store');
     });
 
 // Route Profil Breeze
