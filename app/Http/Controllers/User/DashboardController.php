@@ -17,6 +17,6 @@ class DashboardController extends Controller
             ->latest()
             ->get();
 
-        return view('user.dashboard.index', compact('bookings'));
+       return view('user.dashboard', compact('bookings'));
     }
 }
